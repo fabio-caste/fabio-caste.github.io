@@ -1,0 +1,44 @@
+// PAGINA CV: le due colonne della griglia di Bootstrap
+
+@use "variabili" as *;
+
+.cv {
+  padding: 48px 0 64px;
+
+  // I blocchi della CV non sono sezioni "grandi" come quelle della home
+  section {
+    padding: 0;
+    border-bottom: none;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid $colore-bordo;
+  }
+}
+
+/* Colonna laterale: ritratto e liste senza pallini */
+.cv-laterale {
+  .ritratto {
+    max-width: 240px;
+    margin: 0 0 32px;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+}
+
+/* Colonna principale: i punti delle esperienze */
+.cv-principale .esperienza ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}

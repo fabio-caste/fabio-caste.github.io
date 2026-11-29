@@ -5,31 +5,31 @@
 /* Schermi larghi: sezioni su due colonne, titolo a sinistra e contenuto a destra */
 @media (min-width: 701px) {
 
-  /* Ogni sezione, tranne l'apertura, diventa una griglia a due colonne */
-  section:not(.hero) {
+  /* Ogni sezione principale, tranne l'apertura, diventa una griglia a due colonne */
+  main > section:not(.hero) {
     display: grid;
     grid-template-columns: 240px 1fr;
     column-gap: 48px;
   }
 
   /* Tutto il contenuto va nella colonna di destra */
-  section:not(.hero)>* {
+  main > section:not(.hero)>* {
     grid-column: 2;
   }
 
   /* Il titolo va nella colonna di sinistra, accanto a tutto il contenuto */
-  section:not(.hero)>h2 {
+  main > section:not(.hero)>h2 {
     grid-column: 1;
     grid-row: 1 / span 20;
   }
 
   /* Il primo elemento accanto al titolo parte alla stessa altezza */
-  section:not(.hero)>h2+* {
+  main > section:not(.hero)>h2+* {
     margin-top: 0;
   }
 
   /* I pulsanti restano larghi quanto il loro testo */
-  section:not(.hero)>.pulsante {
+  main > section:not(.hero)>.pulsante {
     justify-self: start;
   }
 
