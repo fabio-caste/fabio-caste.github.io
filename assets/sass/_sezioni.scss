@@ -1,0 +1,150 @@
+// SEZIONI: contenuto centrale, apertura, Chi sono, esperienze, formazione
+
+@use "variabili" as *;
+
+/* Contenuto centrale */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+
+
+/* Sezioni */
+section {
+  padding: 64px 0;
+  border-bottom: 3px solid $colore-bordo;
+  scroll-margin-top: 80px;
+}
+
+/* Titoli di sezione e sottotitoli */
+h2 {
+  font-size: 28px;
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+/* Testo di contorno: periodi delle esperienze */
+.periodo {
+  color: $colore-secondario;
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.hero {
+  padding: 100px 0;
+}
+
+/* Sezione d'apertura */
+.hero h1 {
+  font-size: 48px;
+  margin: 0 0 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-breve h1 {
+  font-size: 32px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ruolo {
+  font-family: $font-titoli;
+  color: $colore-ruolo;
+  font-size: 22px;
+  margin: 0 0 24px;
+}
+
+.intro {
+  color: $colore-secondario;
+  font-size: 18px;
+  max-width: 600px;
+}
+
+/* Apertura più sobria per le pagine di servizio (privacy) */
+.hero-breve {
+  padding: 48px 0;
+}
+
+/* Citazione in Chi sono */
+blockquote {
+  margin: 32px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid $colore-link;
+  font-style: italic;
+  font-size: 20px;
+  color: $colore-sottotitoli;
+}
+
+/* Immagine dell'apertura: larga quanto il contenuto */
+.apertura-immagine {
+  margin: 48px 0 0;
+}
+
+.apertura-immagine img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Ritratto in Chi sono */
+.ritratto {
+  margin: 0;
+}
+
+.ritratto img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Recapiti: email e LinkedIn affiancati */
+.recapiti {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Esperienze: linea del tempo */
+.esperienza {
+  margin-bottom: 32px;
+  padding-left: 20px;
+  border-left: 3px solid $colore-bordo;
+  transition: border-color 0.2s;
+}
+
+.esperienza:last-child {
+  margin-bottom: 0;
+}
+
+.esperienza h3 {
+  margin-top: 0;
+}
+
+/* La linea si accende al passaggio del mouse */
+.esperienza:hover {
+  border-color: $colore-link;
+}
+
+/* Formazione: voci più distanziate */
+#formazione li {
+  margin-bottom: 12px;
+}
+
+/* Formazione: senza pallini, allineata al testo */
+#formazione ul {
+  list-style: none;
+  padding-left: 0;
+}

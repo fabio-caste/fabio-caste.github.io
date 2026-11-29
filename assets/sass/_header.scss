@@ -1,0 +1,83 @@
+// INTESTAZIONE E MENU
+
+@use "variabili" as *;
+
+/* Intestazione: fissa in alto durante lo scorrimento */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 40px;
+  background-color: $colore-sfondo;
+  border-bottom: 1px solid $colore-bordo-header;
+}
+
+/* Gruppo foto + nome */
+.identita {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Foto profilo rotonda */
+header img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: box-shadow 0.2s;
+}
+
+/* Nome nell'header: funziona come un logo */
+.logo {
+  font-family: $font-titoli;
+  color: $colore-logo;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+/* Foto e nome si accendono insieme al passaggio del mouse */
+.identita:hover img {
+  box-shadow: 0 0 0 2px $colore-link;
+}
+
+.identita:hover .logo {
+  color: $colore-link;
+}
+
+/* Pulsante del menu: nascosto sugli schermi larghi */
+.menu-pulsante {
+  display: none;
+}
+
+/* Menu orizzontale */
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Voci del menu */
+nav a {
+  color: $colore-menu;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+/* Voci del menu al passaggio del mouse */
+nav a:hover {
+  color: $colore-link;
+}

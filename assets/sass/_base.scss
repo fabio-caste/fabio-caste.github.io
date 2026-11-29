@@ -1,0 +1,89 @@
+// BASE: impostazioni generali, caratteri, testi e link
+
+@use "variabili" as *;
+
+/* Le dimensioni includono padding e bordo */
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Base della pagina */
+body {
+  margin: 0;
+  font-family: $font-testo;
+  color: $colore-testo;
+  background-color: $colore-sfondo;
+  line-height: 1.6;
+}
+
+/* Scorrimento morbido verso le sezioni */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Titoli e menu: carattere da terminale */
+h1,
+h2,
+h3,
+nav a {
+  font-family: $font-titoli;
+  line-height: 1.2;
+}
+
+/* Colori dei titoli */
+h1 {
+  color: $colore-nome;
+}
+
+h2 {
+  color: $colore-titoli-sezione;
+}
+
+h3 {
+  color: $colore-sottotitoli;
+}
+
+/* Link */
+a {
+  color: $colore-link;
+}

@@ -1,0 +1,96 @@
+// PROGETTI: griglia, schede e filtri
+
+@use "variabili" as *;
+
+/* Griglia dei progetti: due colonne, una sul cellulare */
+.griglia-progetti {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Scheda di un progetto */
+.progetto {
+  background-color: $colore-sfondo-alt;
+  border: 1px solid $colore-bordo;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Il link di ogni scheda sta sempre in fondo */
+.progetto>a:last-child {
+  margin-top: auto;
+}
+
+/* Immagini e video di anteprima: tutte con la stessa forma */
+.progetto img,
+.progetto video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: $colore-sfondo;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Contenitore immagine + didascalia */
+.progetto figure {
+  margin: 0;
+}
+
+/* Didascalia: credito del fotografo */
+figcaption {
+  color: $colore-secondario;
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Avvertenza sul progetto didattico */
+.avvertenza {
+  color: $colore-secondario;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Filtri dei progetti */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 40px 0 0;
+}
+
+.filtro {
+  font-family: $font-titoli;
+  font-size: 14px;
+  padding: 8px 16px;
+  border: 1px solid $colore-bordo;
+  border-radius: 20px;
+  background: transparent;
+  color: $colore-testo;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+/* al passaggio del mouse: bordo e testo ciano */
+.filtro:hover {
+  border-color: $colore-pulsante;
+  color: $colore-pulsante;
+}
+
+/* il filtro acceso: pieno, come i pulsanti del sito */
+.filtro.attivo {
+  background: $colore-pulsante;
+  border-color: $colore-pulsante;
+  color: $colore-testo-pulsante;
+}
+
+/* le sezioni nascoste dal filtro */
+.sezione-progetti.nascosta {
+  display: none;
+}

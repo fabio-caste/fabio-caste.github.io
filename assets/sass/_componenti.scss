@@ -1,0 +1,50 @@
+// COMPONENTI: modulo di contatto e pulsanti
+
+@use "variabili" as *;
+
+/* Modulo di contatto */
+form {
+  max-width: 500px;
+}
+
+/* Campo trappola contro lo spam: invisibile alle persone */
+.nascosto {
+  display: none;
+}
+
+.campo {
+  width: 100%;
+  padding: 12px;
+  background-color: $colore-campo-sfondo;
+  border: 1px solid $colore-campo-bordo;
+  color: $colore-testo;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* Campo selezionato mentre si scrive */
+.campo:focus {
+  border-color: $colore-campo-attivo;
+  outline: none;
+}
+
+
+/* Pulsante "invito all'azione" */
+.pulsante {
+  display: inline-block;
+  background-color: $colore-pulsante;
+  color: $colore-testo-pulsante;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: $font-titoli;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+/* Pulsante al passaggio del mouse */
+.pulsante:hover {
+  background-color: $colore-pulsante-hover;
+}
