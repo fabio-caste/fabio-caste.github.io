@@ -1,83 +1,113 @@
-// INTESTAZIONE E MENU
+// INTESTAZIONE E MENU, costruiti con la navbar di Bootstrap
 
 @use "variabili" as *;
 
-/* Intestazione: fissa in alto durante lo scorrimento */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
+// Bootstrap chiude il menu sotto i 768 pixel (il suo punto "md")
+@mixin menu-chiuso {
+  @media (max-width: 767.98px) {
+    @content;
+  }
+}
+
+/* Intestazione: resta in alto grazie alla classe sticky-top di Bootstrap.
+   Scrivo "header.navbar" perché le mie regole pesino più di quelle di Bootstrap. */
+header.navbar {
   padding: 16px 40px;
   background-color: $colore-sfondo;
   border-bottom: 1px solid $colore-bordo-header;
-}
 
-/* Gruppo foto + nome */
-.identita {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+  @include menu-chiuso {
+    padding: 16px 20px;
+  }
 
-/* Foto profilo rotonda */
-header img {
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 50%;
-  flex-shrink: 0;
-  transition: box-shadow 0.2s;
-}
+  /* Gruppo foto + nome */
+  .identita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-/* Nome nell'header: funziona come un logo */
-.logo {
-  font-family: $font-titoli;
-  color: $colore-logo;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 700;
-  transition: color 0.2s;
-}
+    // Foto profilo rotonda
+    img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: box-shadow 0.2s;
+    }
 
-/* Foto e nome si accendono insieme al passaggio del mouse */
-.identita:hover img {
-  box-shadow: 0 0 0 2px $colore-link;
-}
+    // Foto e nome si accendono insieme al passaggio del mouse
+    &:hover img {
+      box-shadow: 0 0 0 2px $colore-link;
+    }
 
-.identita:hover .logo {
-  color: $colore-link;
-}
+    &:hover .logo {
+      color: $colore-link;
+    }
+  }
 
-/* Pulsante del menu: nascosto sugli schermi larghi */
-.menu-pulsante {
-  display: none;
-}
+  /* Nome nell'header: funziona come un logo */
+  .logo {
+    font-family: $font-titoli;
+    color: $colore-logo;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
 
-/* Menu orizzontale */
-nav ul {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
+  /* Pulsante del menu: Bootstrap lo mostra solo quando il menu è chiuso */
+  .menu-pulsante {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid $colore-bordo-header;
+    border-radius: 6px;
+    color: $colore-link;
+    font-size: 24px;
+    line-height: 1;
 
-/* Voci del menu */
-nav a {
-  color: $colore-menu;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  transition: color 0.2s;
-}
+    &:focus {
+      box-shadow: 0 0 0 2px $colore-bordo-header;
+    }
+  }
 
-/* Voci del menu al passaggio del mouse */
-nav a:hover {
-  color: $colore-link;
+  /* Sul cellulare il menu "galleggia" sopra la pagina, come una tendina */
+  .navbar-collapse {
+    @include menu-chiuso {
+      position: absolute;
+      top: 100%;
+      right: 20px;
+      padding: 8px 24px;
+      background-color: $colore-sfondo-alt;
+      border: 1px solid $colore-bordo-header;
+      border-radius: 8px;
+    }
+  }
+
+  /* Voci del menu */
+  .navbar-nav {
+    gap: 24px;
+
+    // Sul cellulare: voci in colonna, allineate a destra
+    @include menu-chiuso {
+      gap: 16px;
+      padding: 8px 0;
+      align-items: flex-end;
+    }
+
+    .nav-link {
+      color: $colore-menu;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 0;
+      transition: color 0.2s;
+
+      &:hover,
+      &:focus {
+        color: $colore-link;
+      }
+    }
+  }
 }

@@ -70,6 +70,13 @@ nav a {
   line-height: 1.2;
 }
 
+/* I titoli restano in grassetto (Bootstrap li alleggerirebbe) */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
 /* Colori dei titoli */
 h1 {
   color: $colore-nome;
