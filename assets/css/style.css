@@ -665,6 +665,19 @@ footer {
     grid-template-columns: 240px 1fr;
     column-gap: 48px;
   }
+  /* Aperture brevi: titolo a sinistra, frase a destra, allineata al contenuto */
+  .hero.hero-breve {
+    grid-template-columns: 240px 1fr;
+    align-items: baseline;
+  }
+  .hero.hero-breve > h1 {
+    grid-column: 1;
+    margin: 0;
+  }
+  .hero.hero-breve > .intro {
+    grid-column: 2;
+    margin: 0;
+  }
   /* Tutto il contenuto va nella colonna di destra */
   main > section:not(.hero) > * {
     grid-column: 2;
