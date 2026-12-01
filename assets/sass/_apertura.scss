@@ -1,5 +1,7 @@
 // APERTURA CON FOTO: immagine a tutta larghezza e testo sovrapposto
 // Usata nella home e nella CV.
+// Sul computer la foto esce dalla colonna e occupa tutto lo schermo;
+// il testo resta allineato alla colonna del sito.
 
 @use "variabili" as *;
 
@@ -125,5 +127,49 @@
     @include mobile {
       display: none;
     }
+  }
+}
+
+/* SCHERMI LARGHI: la foto a tutta larghezza */
+@include desktop {
+
+  // La sezione esce dalla colonna: larga quanto lo schermo (100vw)
+  // e spostata a sinistra di quanto serve per partire dal bordo
+  .hero.hero-foto {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 0;
+  }
+
+  // Altezza limitata: al massimo l'80% dello schermo.
+  // "cover" ritaglia la foto senza deformarla
+  .hero-foto-immagine img {
+    height: min(80vh, 820px);
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  // Due sfumature: da sinistra (per il testo) e dal basso (per fondersi con la pagina)
+  .hero-foto-immagine.sfumata::after {
+    border-radius: 0;
+    background:
+      linear-gradient(to right, $colore-sfondo 0%, rgba(11, 15, 20, 0.85) 30%, rgba(11, 15, 20, 0) 60%),
+      linear-gradient(to top, $colore-sfondo 0%, rgba(11, 15, 20, 0) 25%);
+  }
+
+  // Il testo parte dalla stessa linea della colonna del sito:
+  // metà dello spazio vuoto ai lati (100vw - 1100px) più i 40px di margine interno
+  .hero-foto-testo {
+    max-width: none;
+    padding-left: max(40px, calc((100vw - 1100px) / 2 + 40px));
+
+    > * {
+      max-width: 460px;
+    }
+  }
+
+  // Nella CV il testo è più lungo e la figura sta al centro: colonna più stretta
+  .hero-cv .hero-foto-testo > * {
+    max-width: 340px;
   }
 }

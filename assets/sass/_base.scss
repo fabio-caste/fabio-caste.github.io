@@ -54,6 +54,7 @@ body {
   color: $colore-testo;
   background-color: $colore-sfondo;
   line-height: 1.6;
+  overflow-x: clip; // niente scorrimento orizzontale: l'apertura a tutta larghezza non deve "sbordare"
 }
 
 /* Scorrimento morbido verso le sezioni */

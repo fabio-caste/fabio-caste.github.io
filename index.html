@@ -47,8 +47,10 @@
     <!-- Apertura: la foto a tutta larghezza, specchiata e sfumata a sinistra, con il testo sopra -->
     <section class="hero hero-foto">
       <figure class="hero-foto-immagine sfumata">
-        <img class="specchiata" src="assets/img/foto-orizzontale-sito.webp" width="1798" height="1004"
-          fetchpriority="high"
+        <!-- srcset: due versioni della foto, il browser sceglie quella adatta allo schermo -->
+        <img class="specchiata" src="assets/img/foto-orizzontale-sito-1280.webp"
+          srcset="assets/img/foto-orizzontale-sito-1280.webp 1280w, assets/img/foto-orizzontale-sito-2560.webp 2560w"
+          sizes="100vw" width="2560" height="1345" fetchpriority="high"
           alt="Fabio, con maglione e berretto ciano, guarda in alto una città capovolta che pende dal cielo">
         <figcaption>Immagine realizzata con l'AI</figcaption>
       </figure>

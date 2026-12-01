@@ -47,8 +47,11 @@
   <main>
     <section class="hero hero-foto hero-cv">
       <figure class="hero-foto-immagine">
-        <img src="../assets/img/cv-apertura.webp"
-          alt="Fabio sospeso nel buio guarda verso un fascio di luce che scende dall'alto" width="1600" height="893">
+        <!-- srcset: due versioni della foto, il browser sceglie quella adatta allo schermo -->
+        <img src="../assets/img/cv-apertura-1280.webp"
+          srcset="../assets/img/cv-apertura-1280.webp 1280w, ../assets/img/cv-apertura-2560.webp 2560w"
+          sizes="100vw" width="2560" height="1429" fetchpriority="high"
+          alt="Fabio sospeso nel buio guarda verso un fascio di luce che scende dall'alto">
         <figcaption>Immagine realizzata con l'intelligenza artificiale</figcaption>
       </figure>
       <div class="hero-foto-testo">
