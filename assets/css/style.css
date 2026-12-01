@@ -378,6 +378,41 @@ form {
   background-color: #ffffff;
 }
 
+/* Spazio tra un paragrafo e il pulsante che lo segue */
+p + .pulsante {
+  margin-top: 16px;
+}
+
+/* Etichette dei campi: un po' di spazio prima del campo */
+label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Riga della privacy: casella e testo allineati */
+.consenso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.consenso label {
+  margin-bottom: 0;
+  font-weight: 400;
+}
+.consenso input {
+  width: 18px;
+  height: 18px;
+  accent-color: #00edf6;
+}
+
+/* Data di aggiornamento in fondo alla Privacy */
+.aggiornamento {
+  margin-top: 32px;
+  color: #8b949e;
+  font-size: 14px;
+}
+
 /* Griglia dei progetti: due colonne, una sul cellulare */
 .griglia-progetti {
   display: grid;
@@ -545,7 +580,9 @@ footer {
   opacity: 1;
 }
 
-/* Pulsante "torna su": fisso in basso a destra, nascosto all'inizio */
+/* Pulsante "torna su": fisso in basso a destra.
+   Parte invisibile e compare mentre scorri la pagina, solo con il CSS:
+   l'animazione non segue il tempo, ma lo scorrimento della pagina. */
 .torna-su {
   position: fixed;
   right: 24px;
@@ -563,19 +600,32 @@ footer {
   font-weight: 700;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s, visibility 0.3s;
-}
-
-/* Quando JavaScript aggiunge la classe "visibile", il pulsante compare */
-.torna-su.visibile {
-  opacity: 1;
-  visibility: visible;
+  transition: background-color 0.2s;
 }
 
 .torna-su:hover {
   background-color: #ffffff;
 }
 
+/* Solo nei browser che conoscono le animazioni legate allo scorrimento:
+   negli altri il pulsante resta semplicemente nascosto */
+@supports (animation-timeline: scroll()) {
+  .torna-su {
+    animation: compari linear both;
+    animation-timeline: scroll(root);
+    animation-range: 300px 500px;
+  }
+}
+@keyframes compari {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
 /* Apertura della CV: una griglia con una sola cella.
    Foto e testo occupano la stessa cella, quindi si sovrappongono. */
 .hero.hero-cv {
@@ -665,19 +715,6 @@ footer {
     grid-template-columns: 240px 1fr;
     column-gap: 48px;
   }
-  /* Aperture brevi: titolo a sinistra, frase a destra, allineata al contenuto */
-  .hero.hero-breve {
-    grid-template-columns: 240px 1fr;
-    align-items: baseline;
-  }
-  .hero.hero-breve > h1 {
-    grid-column: 1;
-    margin: 0;
-  }
-  .hero.hero-breve > .intro {
-    grid-column: 2;
-    margin: 0;
-  }
   /* Tutto il contenuto va nella colonna di destra */
   main > section:not(.hero) > * {
     grid-column: 2;
@@ -725,6 +762,19 @@ footer {
   }
   .hero h1 {
     font-size: 40px;
+  }
+  /* Aperture brevi: titolo a sinistra, frase a destra, allineata al contenuto */
+  .hero.hero-breve {
+    grid-template-columns: 240px 1fr;
+    align-items: baseline;
+  }
+  .hero.hero-breve > h1 {
+    grid-column: 1;
+    margin: 0;
+  }
+  .hero.hero-breve > .intro {
+    grid-column: 2;
+    margin: 0;
   }
 }
 /* Schermi piccoli: cellulari e tablet stretti */

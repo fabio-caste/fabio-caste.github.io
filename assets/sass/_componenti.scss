@@ -48,3 +48,41 @@ form {
 .pulsante:hover {
   background-color: $colore-pulsante-hover;
 }
+
+/* Spazio tra un paragrafo e il pulsante che lo segue */
+p + .pulsante {
+  margin-top: 16px;
+}
+
+/* Etichette dei campi: un po' di spazio prima del campo */
+label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Riga della privacy: casella e testo allineati */
+.consenso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  label {
+    margin-bottom: 0;
+    font-weight: 400;
+  }
+
+  // Casella più grande, spuntata in ciano
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: $colore-link;
+  }
+}
+
+/* Data di aggiornamento in fondo alla Privacy */
+.aggiornamento {
+  margin-top: 32px;
+  color: $colore-secondario;
+  font-size: 14px;
+}
