@@ -250,7 +250,7 @@ h3 {
   max-width: 600px;
 }
 
-/* Apertura più sobria per le pagine di servizio (privacy) */
+/* Apertura più sobria per le pagine interne (Progetti, Contatti, Privacy) */
 .hero-breve {
   padding: 48px 0;
 }
@@ -290,16 +290,6 @@ blockquote {
   border-radius: 8px;
 }
 
-/* Recapiti: email e LinkedIn affiancati */
-.recapiti {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 32px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
 /* Esperienze: linea del tempo */
 .esperienza {
   margin-bottom: 32px;
@@ -319,17 +309,6 @@ blockquote {
 /* La linea si accende al passaggio del mouse */
 .esperienza:hover {
   border-color: #00edf6;
-}
-
-/* Formazione: voci più distanziate */
-#formazione li {
-  margin-bottom: 12px;
-}
-
-/* Formazione: senza pallini, allineata al testo */
-#formazione ul {
-  list-style: none;
-  padding-left: 0;
 }
 
 /* Modulo di contatto */
@@ -467,7 +446,8 @@ figcaption {
   font-style: italic;
 }
 
-/* Filtri dei progetti */
+/* FILTRI DEI PROGETTI, in solo CSS */
+/* La fila dei pulsanti */
 .filtri {
   display: flex;
   flex-wrap: wrap;
@@ -475,34 +455,44 @@ figcaption {
   gap: 8px;
   margin: 40px 0 0;
 }
-
-.filtro {
+.filtri input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.filtri label {
   font-family: "JetBrains Mono", monospace;
   font-size: 14px;
+  font-weight: 500;
+  margin: 0;
   padding: 8px 16px;
   border: 1px solid #1f2933;
   border-radius: 20px;
-  background: transparent;
   color: #c9d1d9;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
-
-/* al passaggio del mouse: bordo e testo ciano */
-.filtro:hover {
+.filtri label:hover {
   border-color: #00edf6;
   color: #00edf6;
 }
-
-/* il filtro acceso: pieno, come i pulsanti del sito */
-.filtro.attivo {
-  background: #00edf6;
+.filtri input:checked + label {
+  background-color: #00edf6;
   border-color: #00edf6;
   color: #0b0f14;
 }
+.filtri input:focus-visible + label {
+  outline: 2px solid #00edf6;
+  outline-offset: 2px;
+}
 
-/* le sezioni nascoste dal filtro */
-.sezione-progetti.nascosta {
+/* Il filtro in azione: ":has()" chiede "la pagina contiene il pulsante X selezionato?"
+   Se sì, nasconde tutte le sezioni tranne quella scelta. */
+main:has(#filtro-strategia:checked) .sezione-progetti:not(#strategia),
+main:has(#filtro-contenuti:checked) .sezione-progetti:not(#contenuti),
+main:has(#filtro-advertising:checked) .sezione-progetti:not(#advertising),
+main:has(#filtro-collaborazioni:checked) .sezione-progetti:not(#collaborazioni) {
   display: none;
 }
 
@@ -626,55 +616,94 @@ footer {
     visibility: visible;
   }
 }
-/* Apertura della CV: una griglia con una sola cella.
-   Foto e testo occupano la stessa cella, quindi si sovrappongono. */
-.hero.hero-cv {
+/* Una griglia con una sola cella: foto e testo occupano la stessa cella,
+   quindi si sovrappongono */
+.hero.hero-foto {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
   padding: 48px 0;
 }
-.hero.hero-cv > * {
+.hero.hero-foto > * {
   grid-area: 1/1;
 }
 @media (max-width: 700px) {
-  .hero.hero-cv {
+  .hero.hero-foto {
     padding: 32px 0 48px;
   }
-  .hero.hero-cv > * {
+  .hero.hero-foto > * {
     grid-area: auto;
   }
 }
 
 /* La foto */
-.hero-cv-foto {
+.hero-foto-immagine {
   margin: 0;
   position: relative;
 }
-@media (max-width: 700px) {
-  .hero-cv-foto {
-    display: none;
-  }
-}
-.hero-cv-foto img {
+.hero-foto-immagine img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 8px;
 }
-.hero-cv-foto figcaption {
+.hero-foto-immagine .specchiata {
+  transform: scaleX(-1);
+}
+.hero-foto-immagine.sfumata::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(to right, #0b0f14 0%, rgba(11, 15, 20, 0.85) 35%, rgba(11, 15, 20, 0) 65%);
+}
+@media (max-width: 700px) {
+  .hero-foto-immagine.sfumata::after {
+    display: none;
+  }
+}
+.hero-foto-immagine figcaption {
+  position: absolute;
+  z-index: 1;
   right: 16px;
   bottom: 12px;
+  margin: 0;
   font-size: 12px;
   color: #8b949e;
   background-color: rgba(11, 15, 20, 0.7);
   padding: 2px 8px;
   border-radius: 4px;
 }
+@media (max-width: 700px) {
+  .hero-foto-immagine figcaption {
+    position: static;
+    display: block;
+    margin-top: 8px;
+    padding: 0;
+    background: none;
+    text-align: right;
+  }
+}
 
-/* Il volto, sopra il titolo: rotondo con il bordo ciano */
-.hero-cv-volto {
+/* Il testo, nella parte scura a sinistra */
+.hero-foto-testo {
+  position: relative;
+  max-width: 42%;
+  padding-left: 48px;
+}
+.hero-foto-testo .intro {
+  color: #c9d1d9;
+  font-size: 17px;
+}
+@media (max-width: 700px) {
+  .hero-foto-testo {
+    max-width: none;
+    padding: 24px 0 0;
+  }
+}
+
+/* Il volto rotondo con il bordo ciano (nella CV) */
+.hero-foto-volto {
   display: block;
   width: 104px;
   height: 104px;
@@ -684,26 +713,90 @@ footer {
   margin-bottom: 24px;
 }
 @media (max-width: 700px) {
-  .hero-cv-volto {
+  .hero-foto-volto {
     margin: 0 auto 20px;
   }
 }
 
-/* Il testo, nella parte buia a sinistra della foto */
-.hero-cv-testo {
-  position: relative;
-  max-width: 42%;
-  padding-left: 48px;
-}
-.hero-cv-testo .intro {
-  color: #c9d1d9;
-  font-size: 17px;
+/* Solo nella CV: sul cellulare la foto artistica non c'è, resta il volto */
+.hero-cv .intro {
   margin-bottom: 0;
 }
 @media (max-width: 700px) {
-  .hero-cv-testo {
-    max-width: none;
-    padding: 24px 0 0;
+  .hero-cv .hero-foto-immagine {
+    display: none;
+  }
+}
+
+/* Pulsante del CV, sotto la citazione di Chi sono */
+#chi-sono > .pulsante {
+  margin-top: 32px;
+}
+
+/* COSA FACCIO: quattro riquadri, due per riga */
+.servizi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  counter-reset: servizio;
+}
+@media (max-width: 700px) {
+  .servizi {
+    grid-template-columns: 1fr;
+  }
+}
+
+.servizio {
+  background-color: #121821;
+  border: 1px solid #1f2933;
+  border-radius: 8px;
+  padding: 24px;
+  counter-increment: servizio;
+  transition: border-color 0.2s;
+}
+.servizio::before {
+  content: counter(servizio, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: #00edf6;
+}
+.servizio h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+.servizio p {
+  margin-bottom: 0;
+}
+.servizio:hover {
+  border-color: #00edf6;
+}
+
+/* INVITO FINALE: una fascia centrata, senza le due colonne.
+   ".invito:not(.hero)" pesa più della regola generale delle sezioni */
+main > section.invito:not(.hero) {
+  display: block;
+  text-align: center;
+  padding: 80px 0;
+  border-bottom: none;
+}
+main > section.invito:not(.hero) h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+main > section.invito:not(.hero) p {
+  max-width: 520px;
+  margin: 0 auto 8px;
+  color: #8b949e;
+  font-size: 18px;
+}
+@media (max-width: 700px) {
+  main > section.invito:not(.hero) {
+    padding: 56px 0;
+  }
+  main > section.invito:not(.hero) h2 {
+    font-size: 26px;
   }
 }
 

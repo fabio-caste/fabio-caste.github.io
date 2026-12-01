@@ -1,0 +1,83 @@
+// HOME: servizi di "Cosa faccio" e invito finale
+
+@use "variabili" as *;
+
+/* Pulsante del CV, sotto la citazione di Chi sono */
+#chi-sono > .pulsante {
+  margin-top: 32px;
+}
+
+/* COSA FACCIO: quattro riquadri, due per riga */
+.servizi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  counter-reset: servizio; // un contatore che parte da zero
+
+  // Sul cellulare: un riquadro per riga
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.servizio {
+  background-color: $colore-sfondo-alt;
+  border: 1px solid $colore-bordo;
+  border-radius: 8px;
+  padding: 24px;
+  counter-increment: servizio; // ogni riquadro fa avanzare il contatore di uno
+  transition: border-color 0.2s;
+
+  // Il numero, scritto dal CSS: 01, 02, 03, 04
+  &::before {
+    content: counter(servizio, decimal-leading-zero);
+    display: block;
+    margin-bottom: 8px;
+    font-family: $font-titoli;
+    font-size: 14px;
+    color: $colore-link;
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  // Il bordo si accende al passaggio del mouse, come le esperienze
+  &:hover {
+    border-color: $colore-link;
+  }
+}
+
+/* INVITO FINALE: una fascia centrata, senza le due colonne.
+   ".invito:not(.hero)" pesa più della regola generale delle sezioni */
+main > section.invito:not(.hero) {
+  display: block;
+  text-align: center;
+  padding: 80px 0;
+  border-bottom: none;
+
+  h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    max-width: 520px;
+    margin: 0 auto 8px;
+    color: $colore-secondario;
+    font-size: 18px;
+  }
+
+  @include mobile {
+    padding: 56px 0;
+
+    h2 {
+      font-size: 26px;
+    }
+  }
+}

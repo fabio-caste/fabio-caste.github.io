@@ -9,11 +9,11 @@
     content="Fabio Castelletto, Digital Content Creator a Trieste. Grafiche, video e testi che aiutano i brand a farsi scegliere, non solo a farsi vedere.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:url" content="https://www.fabiocastelletto.it/">
+  <meta property="og:url" content="https://fabio-caste.github.io/">
   <meta property="og:title" content="Fabio Castelletto – Digital Content Creator">
   <meta property="og:description"
     content="Grafiche, video e testi che aiutano i brand a farsi scegliere, non solo a farsi vedere.">
-  <meta property="og:image" content="https://www.fabiocastelletto.it/img/anteprima-social.jpg">
+  <meta property="og:image" content="https://fabio-caste.github.io/assets/img/anteprima-social.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -26,36 +26,38 @@
 </head>
 
 <body>
-      <header class="navbar navbar-expand-md sticky-top">
+  <header class="navbar navbar-expand-md sticky-top">
     <div class="identita">
       <img src="assets/img/foto-header.webp" alt="Fabio Castelletto primo piano">
-      <a href="#" class="logo">Fabio Castelletto</a>
+      <a href="./" class="logo">Fabio Castelletto</a>
     </div>
     <button class="navbar-toggler menu-pulsante" type="button" data-bs-toggle="collapse"
       data-bs-target="#menu-principale" aria-controls="menu-principale" aria-expanded="false"
       aria-label="Apri il menu">☰</button>
     <nav class="collapse navbar-collapse" id="menu-principale">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#chi-sono">Chi sono</a></li>
-        <li class="nav-item"><a class="nav-link" href="#competenze">Competenze</a></li>
-        <li class="nav-item"><a class="nav-link" href="#esperienze">Esperienze</a></li>
-        <li class="nav-item"><a class="nav-link" href="#formazione">Formazione</a></li>
-        <li class="nav-item"><a class="nav-link" href="#progetti">Progetti</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contatti">Contatti</a></li>
+        <li class="nav-item"><a class="nav-link active" href="./" aria-current="page">Chi sono</a></li>
+        <li class="nav-item"><a class="nav-link" href="progetti/">Progetti</a></li>
+        <li class="nav-item"><a class="nav-link" href="cv/">CV</a></li>
+        <li class="nav-item"><a class="nav-link" href="contatti/">Contatti</a></li>
       </ul>
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <h1>Fabio Castelletto</h1>
-      <p class="ruolo">Digital Content Creator</p>
-      <p class="intro">Aiuto i brand a farsi scegliere, non solo a farsi vedere.</p>
-      <figure class="apertura-immagine">
-        <img src="assets/img/foto-orizzontale-sito.webp" width="1798" height="1004" fetchpriority="high"
+    <!-- Apertura: la foto a tutta larghezza, specchiata e sfumata a sinistra, con il testo sopra -->
+    <section class="hero hero-foto">
+      <figure class="hero-foto-immagine sfumata">
+        <img class="specchiata" src="assets/img/foto-orizzontale-sito.webp" width="1798" height="1004"
+          fetchpriority="high"
           alt="Fabio, con maglione e berretto ciano, guarda in alto una città capovolta che pende dal cielo">
-        <figcaption>Immagine realizzata con l'AI.</figcaption>
+        <figcaption>Immagine realizzata con l'AI</figcaption>
       </figure>
-      <a href="#contatti" class="pulsante">Contattami</a>
+      <div class="hero-foto-testo">
+        <h1>Fabio Castelletto</h1>
+        <p class="ruolo">Digital Content Creator</p>
+        <p class="intro">Aiuto i brand a farsi scegliere, non solo a farsi vedere.</p>
+        <a href="contatti/" class="pulsante">Contattami</a>
+      </div>
     </section>
     <section id="chi-sono">
       <h2>Chi sono</h2>
@@ -79,83 +81,33 @@
         <p>La fiducia è ciò che permette alle persone di essere davvero libere.</p>
       </blockquote>
 
+      <a href="cv/" class="pulsante">Leggi il CV completo</a>
     </section>
-    <section id="competenze">
-      <h2>Competenze</h2>
-      <h3>Contenuti digitali</h3>
-      <ul>
-        <li>Grafica per i social</li>
-        <li>Video editing</li>
-        <li>Copywriting</li>
-        <li>Strategia per i social media</li>
-        <li>Meta Ads</li>
-        <li>AI generativa e prompt engineering</li>
-      </ul>
+    <section id="cosa-faccio">
+      <h2>Cosa faccio</h2>
+      <p>Dalla strategia al singolo post, curo ogni passaggio della comunicazione sui social.</p>
 
-      <h3>Relazione e organizzazione</h3>
-      <ul>
-        <li>Relazione con clienti e fornitori</li>
-        <li>Gestione delle persone</li>
-        <li>Problem solving</li>
-        <li>Autonomia decisionale</li>
-        <li>Inglese livello C1</li>
-      </ul>
-
-      <h3>Strumenti</h3>
-      <ul>
-        <li><strong>Analisi e ricerca:</strong> Google Trends, AnswerThePublic, Semrush, SimilarWeb, PageSpeed Insights,
-          Meta Ads Library</li>
-        <li><strong>Grafica e video:</strong> Canva, Photoshop, Illustrator, CapCut</li>
-        <li><strong>Intelligenza artificiale:</strong> ChatGPT, Claude, Gemini</li>
-      </ul>
-    </section>
-
-    <section id="esperienze">
-      <h2>Esperienze</h2>
-
-      <article class="esperienza">
-        <h3>Digital Content Creator – Collaborazioni</h3>
-        <p class="periodo">Dal 2024 a oggi</p>
-        <p>Testi del sito web e contenuti per Facebook e LinkedIn di una professionista, che seguo da oltre due anni.
-          Gestione della pagina Instagram di un artista della scena musicale dal vivo, tra serate, eventi e locali.</p>
-      </article>
-
-      <article class="esperienza">
-        <h3>Titolare – Trieste-Bike</h3>
-        <p class="periodo">2017–2024</p>
-        <p>Gestione dell'attività, della comunicazione e dei canali social.</p>
-      </article>
-
-      <article class="esperienza">
-        <h3>Responsabile di settore Home Entertainment – MediaWorld</h3>
-        <p class="periodo">2002–2016</p>
-        <p>Gestione del reparto Home Entertainment, del personale e del rapporto con clienti e fornitori.</p>
-      </article>
-
-      <article class="esperienza">
-        <h3>Stage in uno studio di grafica</h3>
-        <p class="periodo">2001</p>
-        <p>Primo contatto con la grafica professionale e con i programmi del settore.</p>
-      </article>
-
-      <article class="esperienza">
-        <h3>Responsabile reparto Home Entertainment – negozio poi acquisito da Euronics</h3>
-        <p class="periodo">1991–1997</p>
-        <p>Gestione del reparto, ordini con i fornitori, esposizione dei prodotti e vendita.</p>
-      </article>
-
-    </section>
-    <section id="formazione">
-      <h2>Formazione</h2>
-      <ul>
-        <li><strong>Master in Social Media</strong> – Start2Impact · 2022–2025. 17 progetti individuali valutati da
-          professionisti del settore.</li>
-        <li><strong>Sviluppo web: HTML, CSS e JavaScript</strong> · in corso</li>
-        <li><strong>Inglese livello C1 (QCER)</strong> – The British School of Trieste · 2009. Corso superato con
-          distinzione.</li>
-        <li><strong>Master Executive in Grammatica italiana</strong> – UniD · 2026. 100 ore.</li>
-        <li><strong>Diploma di Dirigente di comunità</strong> – Istituto Grazia Deledda · 1999–2000</li>
-      </ul>
+      <!-- I servizi: una griglia di quattro riquadri, numerati dal CSS -->
+      <div class="servizi">
+        <article class="servizio">
+          <h3>Grafica per i social</h3>
+          <p>Post, caroselli, storie e copertine con un'identità visiva riconoscibile, adattata a ogni piattaforma.</p>
+        </article>
+        <article class="servizio">
+          <h3>Video editing</h3>
+          <p>Reel e video brevi montati per catturare l'attenzione nei primi secondi e raccontare un messaggio in modo
+            semplice.</p>
+        </article>
+        <article class="servizio">
+          <h3>Copywriting</h3>
+          <p>Testi per siti web e social che parlano la lingua delle persone a cui ti rivolgi e le invitano ad agire.</p>
+        </article>
+        <article class="servizio">
+          <h3>Strategia e Meta Ads</h3>
+          <p>Analisi, piano editoriale e campagne a pagamento per raggiungere le persone giuste, non solo tante
+            persone.</p>
+        </article>
+      </div>
     </section>
 
     <section id="progetti">
@@ -171,7 +123,7 @@
             i giovani al tema della sostenibilità, con funnel, buyer personas, piano editoriale e contenuti per i
             social.</p>
           <p class="avvertenza">Progetto didattico, non commissionato da illy.</p>
-          <a href="assets/docs/progetto-finale-master.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
+          <a href="assets/docs/progetto-finale-master.pdf" target="_blank">Apri il progetto (PDF, 4,7 MB)</a>
         </article>
 
         <article class="progetto">
@@ -184,7 +136,7 @@
           <p>Un video di un minuto per sensibilizzare sugli Obiettivi per lo Sviluppo Sostenibile delle Nazioni Unite,
             in particolare sul secondo: sconfiggere la fame. Ho curato montaggio, testi e voiceover per raccontare in
             modo semplice un tema complesso come la sicurezza alimentare e l'agricoltura sostenibile.</p>
-          <a href="assets/docs/progetto-video-editing.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
+          <a href="assets/docs/progetto-video-editing.pdf" target="_blank">Apri il progetto (PDF, 4 MB)</a>
         </article>
 
         <article class="progetto">
@@ -198,7 +150,7 @@
             coerente per tre piattaforme: per Instagram immagine profilo, un carosello sui valori del brand, un post
             promozionale e una story per un evento; per LinkedIn immagine profilo, copertina e un post per generare
             contatti; per YouTube immagine profilo, copertina e thumbnail.</p>
-          <a href="assets/docs/grafica-social.pdf" target="_blank">Scopri e visiona il progetto (PDF)</a>
+          <a href="assets/docs/grafica-social.pdf" target="_blank">Apri il progetto (PDF, 8,8 MB)</a>
         </article>
 
         <article class="progetto">
@@ -213,7 +165,7 @@
           <p>Grafica per promuovere una serata di Luca Lucchesi, artista della scena musicale triestina. Una palette
             ridotta al nero, al bianco e al ciano, con una foto in bianco e nero, per un impatto immediato. Realizzata
             anche in formato post social.</p>
-          <a href="assets/img/locandina-luca-live.webp" target="_blank">Scopri e visiona la locandina (immagine)</a>
+          <a href="assets/img/locandina-luca-live.webp" target="_blank">Apri la locandina (immagine)</a>
         </article>
 
       </div>
@@ -255,38 +207,11 @@
         Instagram</a>
     </section>
 
-    <section id="contatti">
-      <h2>Contatti</h2>
-      <p>Hai un progetto in mente o vuoi conoscermi? Scrivimi.</p>
-      <ul class="recapiti">
-        <li>Email: <a href="mailto:info@fabiocastelletto.it">info@fabiocastelletto.it</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/fabiocastelletto/" target="_blank" rel="noopener">il mio
-            profilo</a></li>
-      </ul>
-      <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="campo-trappola" action="/grazie.html">
-        <p class="nascosto">
-          <label>Non compilare questo campo: <input name="campo-trappola"></label>
-        </p>
-        <p>
-          <label for="nome">Nome</label><br>
-          <input type="text" id="nome" name="nome" class="campo">
-        </p>
-        <p>
-          <label for="email">Email</label><br>
-          <input type="email" id="email" name="email" class="campo" required>
-        </p>
-        <p>
-          <label for="messaggio">Messaggio</label><br>
-          <textarea id="messaggio" name="messaggio" rows="5" class="campo"></textarea>
-        </p>
-        <p>
-          <input type="checkbox" id="privacy" name="privacy" required>
-          <label for="privacy">Ho letto l'<a href="privacy/" target="_blank">informativa privacy</a></label>
-        </p>
-        <p>
-          <button type="submit" class="pulsante">Invia</button>
-        </p>
-      </form>
+    <!-- Chiusura: invito a scrivere, al posto del vecchio modulo -->
+    <section id="contatti" class="invito">
+      <h2>Hai un progetto in mente?</h2>
+      <p>Parliamone. Scrivimi e troviamo insieme il modo di far scegliere il tuo brand.</p>
+      <a href="contatti/" class="pulsante">Contattami</a>
     </section>
   </main>
   <footer>
@@ -297,8 +222,11 @@
       <a href="https://www.instagram.com/fcaste68/" target="_blank" rel="noopener">
         <img src="assets/img/icone/instagram.svg" alt="Instagram">
       </a>
-      <a href="mailto:info@fabiocastelletto.it">
-        <img src="assets/img/icone/email.svg" alt="Email">
+      <a href="https://github.com/fabio-caste" target="_blank" rel="noopener">
+        <img src="assets/img/icone/github.svg" alt="GitHub">
+      </a>
+      <a href="contatti/">
+        <img src="assets/img/icone/email.svg" alt="Scrivimi dalla pagina Contatti">
       </a>
     </p>
     <p>© <span id="anno">2026</span> Fabio Castelletto</p>
@@ -308,4 +236,3 @@
 </body>
 
 </html>
-
