@@ -1,8 +1,5 @@
-// PIE' DI PAGINA E PULSANTE "TORNA SU"
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Piè di pagina */
 footer {
   text-align: center;
   color: $colore-secondario;
@@ -10,7 +7,6 @@ footer {
   padding: 32px;
 }
 
-/* Icone dei social nel piè di pagina */
 .link-footer {
   display: flex;
   justify-content: center;
@@ -28,9 +24,6 @@ footer {
   opacity: 1;
 }
 
-/* Pulsante "torna su": fisso in basso a destra.
-   Parte invisibile e compare mentre scorri la pagina, solo con il CSS:
-   l'animazione non segue il tempo, ma lo scorrimento della pagina. */
 .torna-su {
   position: fixed;
   right: 24px;
@@ -55,13 +48,11 @@ footer {
   background-color: $colore-pulsante-hover;
 }
 
-/* Solo nei browser che conoscono le animazioni legate allo scorrimento:
-   negli altri il pulsante resta semplicemente nascosto */
 @supports (animation-timeline: scroll()) {
   .torna-su {
     animation: compari linear both;
-    animation-timeline: scroll(root); // il "tempo" è lo scorrimento della pagina
-    animation-range: 300px 500px;     // compare tra i 300 e i 500 pixel di scorrimento
+    animation-timeline: scroll(root);
+    animation-range: 300px 500px;
   }
 }
 

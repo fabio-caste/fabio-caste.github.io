@@ -1,20 +1,15 @@
-// HOME: servizi di "Cosa faccio" e invito finale
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Pulsante del CV, sotto la citazione di Chi sono */
 #chi-sono > .pulsante {
   margin-top: 32px;
 }
 
-/* COSA FACCIO: quattro riquadri, due per riga */
 .servizi {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  counter-reset: servizio; // un contatore che parte da zero
+  counter-reset: servizio;
 
-  // Sul cellulare: un riquadro per riga
   @include mobile {
     grid-template-columns: 1fr;
   }
@@ -25,10 +20,9 @@
   border: 1px solid $colore-bordo;
   border-radius: 8px;
   padding: 24px;
-  counter-increment: servizio; // ogni riquadro fa avanzare il contatore di uno
+  counter-increment: servizio;
   transition: border-color 0.2s;
 
-  // Il numero, scritto dal CSS: 01, 02, 03, 04
   &::before {
     content: counter(servizio, decimal-leading-zero);
     display: block;
@@ -47,14 +41,11 @@
     margin-bottom: 0;
   }
 
-  // Il bordo si accende al passaggio del mouse, come le esperienze
   &:hover {
     border-color: $colore-link;
   }
 }
 
-/* INVITO FINALE: una fascia centrata, senza le due colonne.
-   ".invito:not(.hero)" pesa più della regola generale delle sezioni */
 main > section.invito:not(.hero) {
   display: block;
   text-align: center;

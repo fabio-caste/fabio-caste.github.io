@@ -1,8 +1,5 @@
-// PROGETTI: griglia, schede e filtri
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Griglia dei progetti: due colonne, una sul cellulare */
 .griglia-progetti {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -10,7 +7,6 @@
   margin-bottom: 32px;
 }
 
-/* Scheda di un progetto */
 .progetto {
   background-color: $colore-sfondo-alt;
   border: 1px solid $colore-bordo;
@@ -20,12 +16,10 @@
   flex-direction: column;
 }
 
-/* Il link di ogni scheda sta sempre in fondo */
 .progetto>a:last-child {
   margin-top: auto;
 }
 
-/* Immagini e video di anteprima: tutte con la stessa forma */
 .progetto img,
 .progetto video {
   width: 100%;
@@ -36,12 +30,10 @@
   display: block;
 }
 
-/* Contenitore immagine + didascalia */
 .progetto figure {
   margin: 0;
 }
 
-/* Didascalia: credito del fotografo */
 figcaption {
   color: $colore-secondario;
   margin-top: 6px;
@@ -49,16 +41,12 @@ figcaption {
   font-style: italic;
 }
 
-/* Avvertenza sul progetto didattico */
 .avvertenza {
   color: $colore-secondario;
   font-size: 13px;
   font-style: italic;
 }
 
-/* FILTRI DEI PROGETTI, in solo CSS */
-
-/* La fila dei pulsanti */
 .filtri {
   display: flex;
   flex-wrap: wrap;
@@ -66,8 +54,6 @@ figcaption {
   gap: 8px;
   margin: 40px 0 0;
 
-  // I cerchietti dei pulsanti radio: nascosti alla vista,
-  // ma ancora raggiungibili con la tastiera
   input {
     position: absolute;
     opacity: 0;
@@ -75,7 +61,6 @@ figcaption {
     height: 1px;
   }
 
-  // Le etichette fanno da pulsanti
   label {
     font-family: $font-titoli;
     font-size: 14px;
@@ -88,30 +73,24 @@ figcaption {
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 
-    // Al passaggio del mouse: bordo e testo ciano
     &:hover {
       border-color: $colore-pulsante;
       color: $colore-pulsante;
     }
   }
 
-  // Il filtro scelto: pieno, come i pulsanti del sito.
-  // "+" indica l'etichetta che viene subito dopo il pulsante selezionato
   input:checked + label {
     background-color: $colore-pulsante;
     border-color: $colore-pulsante;
     color: $colore-testo-pulsante;
   }
 
-  // Contorno per chi naviga con la tastiera
   input:focus-visible + label {
     outline: 2px solid $colore-link;
     outline-offset: 2px;
   }
 }
 
-/* Il filtro in azione: ":has()" chiede "la pagina contiene il pulsante X selezionato?"
-   Se sì, nasconde tutte le sezioni tranne quella scelta. */
 main:has(#filtro-strategia:checked) .sezione-progetti:not(#strategia),
 main:has(#filtro-contenuti:checked) .sezione-progetti:not(#contenuti),
 main:has(#filtro-advertising:checked) .sezione-progetti:not(#advertising),

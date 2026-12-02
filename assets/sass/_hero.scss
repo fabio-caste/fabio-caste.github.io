@@ -1,12 +1,5 @@
-// APERTURA CON FOTO: immagine a tutta larghezza e testo sovrapposto
-// Usata nella home e nella CV.
-// Sul computer la foto esce dalla colonna e occupa tutto lo schermo;
-// il testo resta allineato alla colonna del sito.
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Una griglia con una sola cella: foto e testo occupano la stessa cella,
-   quindi si sovrappongono */
 .hero.hero-foto {
   display: grid;
   grid-template-columns: 1fr;
@@ -17,7 +10,6 @@
     grid-area: 1 / 1;
   }
 
-  // Sul cellulare: celle normali, foto sopra e testo sotto
   @include mobile {
     padding: 32px 0 48px;
 
@@ -27,10 +19,9 @@
   }
 }
 
-/* La foto */
 .hero-foto-immagine {
   margin: 0;
-  position: relative; // la sfumatura e la didascalia si posizionano rispetto alla foto
+  position: relative;
 
   img {
     width: 100%;
@@ -39,12 +30,10 @@
     border-radius: 8px;
   }
 
-  // Foto specchiata con il CSS: il file resta com'è
   .specchiata {
     transform: scaleX(-1);
   }
 
-  // Sfumatura verso il colore di fondo, a sinistra, dove sta il testo
   &.sfumata::after {
     content: "";
     position: absolute;
@@ -55,16 +44,14 @@
         rgba(11, 15, 20, 0.85) 35%,
         rgba(11, 15, 20, 0) 65%);
 
-    // Sul cellulare il testo sta sotto la foto: la sfumatura non serve
     @include mobile {
       display: none;
     }
   }
 
-  // Didascalia sull'AI: piccola, in basso a destra, sopra la foto
   figcaption {
     position: absolute;
-    z-index: 1; // sopra la sfumatura
+    z-index: 1;
     right: 16px;
     bottom: 12px;
     margin: 0;
@@ -85,9 +72,8 @@
   }
 }
 
-/* Il testo, nella parte scura a sinistra */
 .hero-foto-testo {
-  position: relative; // così il testo resta sopra la foto
+  position: relative;
   max-width: 42%;
   padding-left: 48px;
 
@@ -102,7 +88,6 @@
   }
 }
 
-/* Il volto rotondo con il bordo ciano (nella CV) */
 .hero-foto-volto {
   display: block;
   width: 104px;
@@ -117,7 +102,6 @@
   }
 }
 
-/* Solo nella CV: sul cellulare la foto artistica non c'è, resta il volto */
 .hero-cv {
   .intro {
     margin-bottom: 0;
@@ -130,26 +114,20 @@
   }
 }
 
-/* SCHERMI LARGHI: la foto a tutta larghezza */
 @include desktop {
 
-  // La sezione esce dalla colonna: larga quanto lo schermo (100vw)
-  // e spostata a sinistra di quanto serve per partire dal bordo
   .hero.hero-foto {
     width: 100vw;
     margin-left: calc(50% - 50vw);
     padding: 0;
   }
 
-  // Altezza limitata: al massimo l'80% dello schermo.
-  // "cover" ritaglia la foto senza deformarla
   .hero-foto-immagine img {
     height: min(80vh, 820px);
     object-fit: cover;
     border-radius: 0;
   }
 
-  // Due sfumature: da sinistra (per il testo) e dal basso (per fondersi con la pagina)
   .hero-foto-immagine.sfumata::after {
     border-radius: 0;
     background:
@@ -157,8 +135,6 @@
       linear-gradient(to top, $colore-sfondo 0%, rgba(11, 15, 20, 0) 25%);
   }
 
-  // Il testo parte dalla stessa linea della colonna del sito:
-  // metà dello spazio vuoto ai lati (100vw - 1100px) più i 40px di margine interno
   .hero-foto-testo {
     max-width: none;
     padding-left: max(40px, calc((100vw - 1100px) / 2 + 40px));
@@ -168,7 +144,6 @@
     }
   }
 
-  // Nella CV il testo è più lungo e la figura sta al centro: colonna più stretta
   .hero-cv .hero-foto-testo > * {
     max-width: 340px;
   }

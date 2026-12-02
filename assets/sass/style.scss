@@ -1,13 +1,10 @@
-// FOGLIO DI STILE PRINCIPALE
-// Raccoglie tutti i pezzi, in quest'ordine: dal generale al particolare.
-
 @use "base";
 @use "header";
-@use "sezioni";
-@use "componenti";
-@use "progetti";
+@use "sections";
+@use "components";
+@use "projects";
 @use "instagram";
 @use "footer";
-@use "apertura";
+@use "hero";
 @use "home";
 @use "responsive";

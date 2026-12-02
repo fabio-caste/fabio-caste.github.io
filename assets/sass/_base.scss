@@ -1,8 +1,5 @@
-// BASE: impostazioni generali, caratteri, testi e link
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Le dimensioni includono padding e bordo */
 * {
   box-sizing: border-box;
 }
@@ -47,22 +44,19 @@
   font-display: swap;
 }
 
-/* Base della pagina */
 body {
   margin: 0;
   font-family: $font-testo;
   color: $colore-testo;
   background-color: $colore-sfondo;
   line-height: 1.6;
-  overflow-x: clip; // niente scorrimento orizzontale: l'apertura a tutta larghezza non deve "sbordare"
+  overflow-x: clip;
 }
 
-/* Scorrimento morbido verso le sezioni */
 html {
   scroll-behavior: smooth;
 }
 
-/* Titoli e menu: carattere da terminale */
 h1,
 h2,
 h3,
@@ -71,14 +65,12 @@ nav a {
   line-height: 1.2;
 }
 
-/* I titoli restano in grassetto (Bootstrap li alleggerirebbe) */
 h1,
 h2,
 h3 {
   font-weight: 700;
 }
 
-/* Colori dei titoli */
 h1 {
   color: $colore-nome;
 }
@@ -91,7 +83,6 @@ h3 {
   color: $colore-sottotitoli;
 }
 
-/* Link */
 a {
   color: $colore-link;
 }

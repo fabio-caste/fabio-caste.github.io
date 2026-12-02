@@ -1,6 +1,4 @@
-// GALLERIA INSTAGRAM
-
-@use "variabili" as *;
+@use "variables" as *;
 
 .griglia-instagram {
   display: grid;
@@ -8,31 +6,26 @@
   gap: 12px;
   margin-bottom: 32px;
 
-  // Due colonne sul cellulare
   @include mobile {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  // Ogni post: una cornice che taglia ciò che esce
   a {
     position: relative;
     display: block;
     border-radius: 6px;
     overflow: hidden;
 
-    // Al passaggio del mouse l'immagine si avvicina un poco
     &:hover img {
       transform: scale(1.05);
     }
 
-    // Contorno ciano per chi naviga con la tastiera
     &:focus-visible {
       outline: 2px solid $colore-link;
       outline-offset: 2px;
     }
   }
 
-  // Le immagini: tutte 3:4, ritagliate tenendo la parte alta
   img {
     width: 100%;
     aspect-ratio: 3 / 4;
@@ -42,7 +35,6 @@
     transition: transform 0.3s;
   }
 
-  // Il simbolo del play, solo sui reel
   .reel::after {
     content: "\25B6\FE0E";
     position: absolute;

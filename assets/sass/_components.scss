@@ -1,13 +1,9 @@
-// COMPONENTI: modulo di contatto e pulsanti
+@use "variables" as *;
 
-@use "variabili" as *;
-
-/* Modulo di contatto */
 form {
   max-width: 500px;
 }
 
-/* Campo trappola contro lo spam: invisibile alle persone */
 .nascosto {
   display: none;
 }
@@ -22,13 +18,11 @@ form {
   font: inherit;
 }
 
-/* Campo selezionato mentre si scrive */
 .campo:focus {
   border-color: $colore-campo-attivo;
   outline: none;
 }
 
-/* Pulsante "invito all'azione" */
 .pulsante {
   display: inline-block;
   background-color: $colore-pulsante;
@@ -43,36 +37,31 @@ form {
   cursor: pointer;
 }
 
-/* Pulsante al passaggio del mouse */
 .pulsante:hover {
   background-color: $colore-pulsante-hover;
 }
 
-/* Spazio tra un paragrafo e il pulsante che lo segue */
 p + .pulsante {
   margin-top: 16px;
 }
 
-/* Etichette dei campi: un po' di spazio prima del campo */
 label {
   display: inline-block;
   margin-bottom: 6px;
   font-weight: 600;
 }
 
-/* Riga della privacy: casella e testo allineati */
 .consenso {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 24px 0 32px; // 24px dal messaggio, 32px dal pulsante
+  margin: 24px 0 32px;
 
   label {
     margin-bottom: 0;
     font-weight: 400;
   }
 
-  // Casella più grande, spuntata in ciano
   input {
     width: 18px;
     height: 18px;
@@ -80,7 +69,6 @@ label {
   }
 }
 
-/* Data di aggiornamento in fondo alla Privacy */
 .aggiornamento {
   margin-top: 32px;
   color: $colore-secondario;
