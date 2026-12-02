@@ -96,5 +96,41 @@ header.navbar {
         color: $colore-link;
       }
     }
+
+    .dropdown-menu {
+      min-width: 0;
+      margin-top: 12px;
+      padding: 8px 0;
+      background-color: $colore-sfondo-alt;
+      border: 1px solid $colore-bordo-header;
+      border-radius: 8px;
+
+      @include menu-chiuso {
+        margin-top: 0;
+        padding: 8px 0 0;
+        background: none;
+        border: none;
+        text-align: right;
+      }
+    }
+
+    .dropdown-item {
+      color: $colore-menu;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 16px;
+      transition: color 0.2s;
+
+      &:hover,
+      &:focus,
+      &.active {
+        background-color: transparent;
+        color: $colore-link;
+      }
+
+      @include menu-chiuso {
+        padding: 4px 0;
+      }
+    }
   }
 }

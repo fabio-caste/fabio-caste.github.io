@@ -91,8 +91,6 @@ header.navbar {
     padding: 16px 20px;
   }
 }
-header.navbar {
-  }
 header.navbar .identita {
   display: flex;
   align-items: center;
@@ -113,8 +111,6 @@ header.navbar .identita:hover img {
 header.navbar .identita:hover .logo {
   color: #00edf6;
 }
-header.navbar {
-  }
 header.navbar .logo {
   font-family: "JetBrains Mono", monospace;
   color: #ffffff;
@@ -123,8 +119,6 @@ header.navbar .logo {
   font-weight: 700;
   transition: color 0.2s;
 }
-header.navbar {
-  }
 header.navbar .menu-pulsante {
   width: 44px;
   height: 44px;
@@ -138,8 +132,6 @@ header.navbar .menu-pulsante {
 header.navbar .menu-pulsante:focus {
   box-shadow: 0 0 0 2px rgba(0, 237, 246, 0.25);
 }
-header.navbar {
-  }
 @media (max-width: 767.98px) {
   header.navbar .navbar-collapse {
     position: absolute;
@@ -151,8 +143,6 @@ header.navbar {
     border-radius: 8px;
   }
 }
-header.navbar {
-  }
 header.navbar .navbar-nav {
   gap: 24px;
 }
@@ -172,6 +162,39 @@ header.navbar .navbar-nav .nav-link {
 }
 header.navbar .navbar-nav .nav-link:hover, header.navbar .navbar-nav .nav-link:focus {
   color: #00edf6;
+}
+header.navbar .navbar-nav .dropdown-menu {
+  min-width: 0;
+  margin-top: 12px;
+  padding: 8px 0;
+  background-color: #121821;
+  border: 1px solid rgba(0, 237, 246, 0.25);
+  border-radius: 8px;
+}
+@media (max-width: 767.98px) {
+  header.navbar .navbar-nav .dropdown-menu {
+    margin-top: 0;
+    padding: 8px 0 0;
+    background: none;
+    border: none;
+    text-align: right;
+  }
+}
+header.navbar .navbar-nav .dropdown-item {
+  color: #c9d1d9;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 16px;
+  transition: color 0.2s;
+}
+header.navbar .navbar-nav .dropdown-item:hover, header.navbar .navbar-nav .dropdown-item:focus, header.navbar .navbar-nav .dropdown-item.active {
+  background-color: transparent;
+  color: #00edf6;
+}
+@media (max-width: 767.98px) {
+  header.navbar .navbar-nav .dropdown-item {
+    padding: 4px 0;
+  }
 }
 
 main {
@@ -756,33 +779,33 @@ main > section.invito:not(.hero) p {
 }
 
 @media (min-width: 701px) {
-    main > section:not(.hero) {
+  main > section:not(.hero) {
     display: grid;
     grid-template-columns: 240px 1fr;
     column-gap: 48px;
   }
-    main > section:not(.hero) > * {
+  main > section:not(.hero) > * {
     grid-column: 2;
   }
-    main > section:not(.hero) > h2 {
+  main > section:not(.hero) > h2 {
     grid-column: 1;
     grid-row: 1/span 20;
   }
-    main > section:not(.hero) > h2 + * {
+  main > section:not(.hero) > h2 + * {
     margin-top: 0;
   }
-    main > section:not(.hero) > .pulsante {
+  main > section:not(.hero) > .pulsante {
     justify-self: start;
   }
-    #chi-sono > .ritratto {
+  #chi-sono > .ritratto {
     grid-column: 1;
     grid-row: 1/span 20;
     margin-top: 64px;
   }
-    #chi-sono > p:first-of-type {
+  #chi-sono > p:first-of-type {
     margin-top: 0;
   }
-    .hero {
+  .hero {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
     column-gap: 48px;
@@ -797,7 +820,7 @@ main > section.invito:not(.hero) p {
   .hero h1 {
     font-size: 40px;
   }
-    .hero.hero-breve {
+  .hero.hero-breve {
     grid-template-columns: 240px 1fr;
     align-items: baseline;
   }
@@ -830,25 +853,25 @@ main > section.invito:not(.hero) p {
     font-size: 24px;
     text-align: center;
   }
-    .hero {
+  .hero {
     text-align: center;
   }
-    .pulsante {
+  .pulsante {
     display: block;
     text-align: center;
   }
-    main ul {
+  main ul {
     padding-left: 20px;
     padding-right: 20px;
   }
   .griglia-progetti {
     grid-template-columns: 1fr;
   }
-    .ritratto {
+  .ritratto {
     max-width: 280px;
     margin: 0 auto 24px;
   }
-    .hero > .pulsante {
+  .hero > .pulsante {
     margin-top: 24px;
   }
 }
