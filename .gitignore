@@ -1,0 +1,19 @@
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dipendenze, se un domani ne servissero
+node_modules/
+
+# File temporanei di Sass
+.sass-cache/
+*.css.map
+
+# Registri ed errori
+*.log
+npm-debug.log*
+
+# Impostazioni personali degli editor
+.idea/
+*.swp

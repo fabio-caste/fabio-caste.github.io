@@ -4,6 +4,13 @@
   box-sizing: border-box;
 }
 
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-400.woff2") format("woff2");

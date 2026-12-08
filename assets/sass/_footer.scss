@@ -7,10 +7,13 @@ footer {
   padding: 32px;
 }
 
-.link-footer {
+.link-footer ul {
   display: flex;
   justify-content: center;
   gap: 20px;
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
 }
 
 .link-footer img {

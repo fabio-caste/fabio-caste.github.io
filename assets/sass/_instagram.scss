@@ -47,7 +47,7 @@
     justify-content: center;
     font-size: 11px;
     color: $colore-link;
-    background-color: rgba(11, 15, 20, 0.75);
+    background-color: rgba(#{$colore-sfondo-rgb}, 0.75);
     border-radius: 50%;
   }
 }

@@ -41,8 +41,8 @@
     border-radius: 8px;
     background: linear-gradient(to right,
         $colore-sfondo 0%,
-        rgba(11, 15, 20, 0.85) 35%,
-        rgba(11, 15, 20, 0) 65%);
+        rgba(#{$colore-sfondo-rgb}, 0.85) 35%,
+        rgba(#{$colore-sfondo-rgb}, 0) 65%);
 
     @include mobile {
       display: none;
@@ -57,7 +57,7 @@
     margin: 0;
     font-size: 12px;
     color: $colore-secondario;
-    background-color: rgba(11, 15, 20, 0.7);
+    background-color: rgba(#{$colore-sfondo-rgb}, 0.7);
     padding: 2px 8px;
     border-radius: 4px;
 
@@ -131,8 +131,8 @@
   .hero-foto-immagine.sfumata::after {
     border-radius: 0;
     background:
-      linear-gradient(to right, $colore-sfondo 0%, rgba(11, 15, 20, 0.85) 30%, rgba(11, 15, 20, 0) 60%),
-      linear-gradient(to top, $colore-sfondo 0%, rgba(11, 15, 20, 0) 25%);
+      linear-gradient(to right, $colore-sfondo 0%, rgba(#{$colore-sfondo-rgb}, 0.85) 30%, rgba(#{$colore-sfondo-rgb}, 0) 60%),
+      linear-gradient(to top, $colore-sfondo 0%, rgba(#{$colore-sfondo-rgb}, 0) 25%);
   }
 
   .hero-foto-testo {
